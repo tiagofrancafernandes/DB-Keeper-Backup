@@ -1,28 +1,28 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
 @theme {
-  --color-primary: #dc2626;
-  --color-primary-hover: #b91c1c;
-  --color-primary-light: #fecaca;
-  --color-secondary: #6b7280;
-  --color-secondary-hover: #4b5563;
-  --color-secondary-light: #e5e7eb;
-  
-  --color-bg-primary: #ffffff;
-  --color-bg-secondary: #f9fafb;
-  --color-bg-tertiary: #f3f4f6;
+    --color-primary: #dc2626;
+    --color-primary-hover: #b91c1c;
+    --color-primary-light: #fecaca;
+    --color-secondary: #6b7280;
+    --color-secondary-hover: #4b5563;
+    --color-secondary-light: #e5e7eb;
 
-  --color-text-primary: #111827;
-  --color-text-secondary: #6b7280;
-  --color-text-tertiary: #9ca3af;
-  --color-text-inverse: #ffffff;
+    --color-bg-primary: #ffffff;
+    --color-bg-secondary: #f9fafb;
+    --color-bg-tertiary: #f3f4f6;
 
-  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
-  --font-mono: Monaco, Consolas, 'Courier New', monospace;
+    --color-text-primary: #111827;
+    --color-text-secondary: #6b7280;
+    --color-text-tertiary: #9ca3af;
+    --color-text-inverse: #ffffff;
+
+    --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+    --font-mono: Monaco, Consolas, 'Courier New', monospace;
 }
 
 @layer base {
-  body {
-    @apply bg-bg-secondary text-text-primary font-sans antialiased;
-  }
+    body {
+        @apply bg-bg-secondary text-text-primary font-sans antialiased;
+    }
 }

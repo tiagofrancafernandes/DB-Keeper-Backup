@@ -40,7 +40,7 @@ class BackupTriggerController extends Controller
 
     /**
      * Parse and fallback request parameters.
-     * 
+     *
      * @param mixed $input
      * @param array $default
      * @return array
@@ -57,9 +57,11 @@ class BackupTriggerController extends Controller
 
         if (is_string($input)) {
             $input = trim($input);
+
             if ($input === '') {
                 return [];
             }
+
             return array_map('trim', explode(',', $input));
         }
 

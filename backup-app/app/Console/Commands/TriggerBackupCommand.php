@@ -46,10 +46,12 @@ class TriggerBackupCommand extends Command
         if (isset($data['request_id'])) {
             $this->info("Backup request {$data['request_id']} has been queued successfully.");
             $this->line("Connections: " . implode(', ', $data['connections']));
+
             return Command::SUCCESS;
         }
 
         $this->error('Failed to trigger backup.');
+
         return Command::FAILURE;
     }
 }

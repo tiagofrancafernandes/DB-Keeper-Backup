@@ -1,7 +1,6 @@
 <?php
 
 return [
-
     /*
     |--------------------------------------------------------------------------
     | Default Backup Settings
@@ -64,27 +63,31 @@ return [
     */
     'available_actions' => [
         'local_storage' => [
+            'active' => true,
             'type' => 'storage',
             'disk' => 'local',
             'path' => 'backups/db', // Vai para storage/app/backups/db
         ],
         's3_storage' => [
+            'active' => env('BACKUP_S3_ACTIVE', false),
             'type' => 'storage',
             'disk' => 's3',
             'path' => 'backups/db',
         ],
         'email_admin' => [
+            'active' => true,
             'type' => 'email',
             'recipients' => ['admin@example.com'],
         ],
         'email_devs' => [
+            'active' => true,
             'type' => 'email',
             'recipients' => ['devteam@example.com'],
         ],
         'webhook_success' => [
+            'active' => true,
             'type' => 'webhook',
             'urls' => ['https://webhook.site/success-endpoint'],
         ],
     ],
-
 ];

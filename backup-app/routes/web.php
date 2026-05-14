@@ -1,7 +1,6 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-
 use App\Http\Controllers\BackupTriggerController;
 
 /*
@@ -19,9 +18,7 @@ Route::get('/', function () {
 });
 
 // Mock Auth routes para o Frontend (A implementar depois no passo de frontend)
-Route::get('/login', function () {
-    return view('login');
-})->name('login');
+Route::get('/login', fn () => view('login'))->name('login');
 
 Route::post('/login', function () {
     // mock login action
@@ -32,6 +29,7 @@ use App\Models\BackupRequest;
 Route::middleware('auth')->group(function () {
     Route::get('/dashboard', function () {
         $backups = BackupRequest::latest()->get();
+
         return view('dashboard', compact('backups'));
     })->name('dashboard');
 });
