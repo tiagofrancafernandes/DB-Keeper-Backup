@@ -1,49 +1,51 @@
-# Gerador de Backup de Banco MySQL/PgSQL
+# DB Keeper - Backup Generator
 
-Uma aplicação Laravel unificada para automatizar e gerenciar backups de bancos de dados MySQL e PostgreSQL, com suporte a background jobs, UI de histórico e notificações variadas.
+[Versão em Português (PT-BR)](README.pt-BR.md)
 
-## 🚀 Funcionalidades
+A unified Laravel application to automate and manage MySQL and PostgreSQL database backups, featuring background jobs, a history UI, and various notification channels.
 
-- **Múltiplos Bancos:** Suporte nativo para gerar dumps de `mysql` e `pgsql`.
-- **Compressão Automática:** Todos os arquivos de log e backups são automaticamente comprimidos em `.gz` para otimização de disco.
-- **Ações Pós-Backup:** Envio do arquivo gerado para armazenamento (Local ou AWS S3), notificação por E-mail ou disparo de requisições de sucesso/erro via Webhooks.
-- **Acionamento Flexível:** Inicie backups através de uma rota HTTP (API) flexível ou via linha de comando (CLI/Cron).
-- **Dashboard UI:** Interface administrativa moderna construída com **Tailwind CSS v4** para você acompanhar o histórico e status dos backups gerados.
-- **Fail Fast & Else-less:** Código padronizado e modular que garante manutenibilidade e controle rígido de falhas de arquitetura e conexão.
+## 🚀 Features
 
-## 🛠️ Requisitos do Sistema
+- **Multi-Database Support:** Native support for `mysql` and `pgsql` dumps.
+- **Auto Compression:** All logs and backup files are automatically compressed into `.gz` for disk optimization.
+- **Post-Backup Actions:** Send generated files to storage (Local or AWS S3), notify via Email, or trigger success/error Webhooks.
+- **Flexible Triggers:** Start backups via a flexible HTTP API route or through the command line (CLI/Cron).
+- **Dashboard UI:** A modern administrative interface built with **Tailwind CSS v4** to track backup history and status.
+- **Fail Fast & Else-less:** Standardized and modular code ensuring maintainability and strict control over architecture and connection failures.
+
+## 🛠️ System Requirements
 
 - **PHP 8.1+**
-- **Extensões PHP obrigatórias:** `pdo`, `pdo_mysql` (ou `pdo_pgsql`), `curl`, `xml`, `mbstring`, `zip`, entre outras padrão.
-  - Para facilitar, um comando foi embutido no projeto. Basta rodar: `php artisan check:extensions` para validar todo o ambiente.
-- **Banco de Dados Master:** MySQL ou SQLite para armazenar as requisições e a fila de processamento.
-- **Utilitários do Sistema:** É estritamente necessário ter os binários clientes de banco instalados no servidor onde a aplicação está rodando (e disponíveis na variável PATH):
-  - Para bancos MySQL: `mysqldump`
-  - Para bancos PostgreSQL: `pg_dump`
+- **Required PHP Extensions:** `pdo`, `pdo_mysql` (or `pdo_pgsql`), `curl`, `xml`, `mbstring`, `zip`, among other standard ones.
+  - To make it easier, a built-in command is included. Just run: `php artisan check:extensions` to validate your entire environment.
+- **Master Database:** MySQL or SQLite to store requests and the processing queue.
+- **System Utilities:** You must have the database client binaries installed on the server where the application runs (and available in the PATH):
+  - For MySQL databases: `mysqldump`
+  - For PostgreSQL databases: `pg_dump`
 
 ---
 
-## 📦 Instalação e Configuração
+## 📦 Installation and Configuration
 
-1. Clone o repositório e acesse a pasta da aplicação:
+1. Clone the repository and enter the application folder:
    ```bash
    cd backup-app
    ```
 
-2. Instale as dependências via Composer e instale as dependências Node (para o TailwindCSS):
+2. Install Composer dependencies and Node dependencies (for TailwindCSS):
    ```bash
    composer install
    npm install
    npm run build
    ```
 
-3. Configure o ambiente principal:
+3. Configure the environment:
    ```bash
    cp .env.example .env
    php artisan key:generate
    ```
 
-4. Edite o `.env` com as configurações da aplicação, as filas de processamento (`QUEUE_CONNECTION=database`) e credenciais base de E-mail ou S3:
+4. Edit `.env` with the application settings, processing queues (`QUEUE_CONNECTION=database`), and base Email or S3 credentials:
    ```env
    DB_CONNECTION=mysql
    DB_HOST=127.0.0.1
@@ -55,19 +57,19 @@ Uma aplicação Laravel unificada para automatizar e gerenciar backups de bancos
    QUEUE_CONNECTION=database
    ```
 
-5. Rode as migrations e os seeders para gerar as tabelas e o usuário inicial da Dashboard:
+5. Run migrations and seeders to generate tables and the initial Dashboard user:
    ```bash
    php artisan migrate --seed
    ```
 
 ---
 
-## ⚙️ Como Configurar Conexões e Ações
+## ⚙️ Configuring Connections and Actions
 
-Toda a lógica a respeito de "quais bancos extrair" e "o que fazer com os arquivos extraídos" reside de forma extensível no arquivo `config/backup.php`.
+All logic regarding "which databases to extract" and "what to do with the extracted files" resides extensibly in the `config/backup.php` file.
 
-### Configurando Conexões (Bancos Alvos)
-Em `config/backup.php`, na chave `connections`, adicione os bancos. Você pode habilitar/desabilitar cada conexão pela flag `'active' => true/false`. Se uma conexão estiver configurada como *inactive*, ela será ignorada durante o backup, evitando falhas em bancos temporários.
+### Configuring Connections (Target Databases)
+In `config/backup.php`, under the `connections` key, add your databases. You can enable/disable each connection with the `'active' => true/false` flag. If a connection is set to *inactive*, it will be ignored during backup, avoiding failures in temporary databases.
 
 ```php
 'connections' => [
@@ -83,15 +85,15 @@ Em `config/backup.php`, na chave `connections`, adicione os bancos. Você pode h
 ]
 ```
 
-### Configurando Ações (Destinos e Notificações)
-Em `config/backup.php`, na chave `available_actions`, configure as ações. Para que uma ação funcione e não seja ignorada, certifique-se de manter `'active' => true`.
+### Configuring Actions (Destinations and Notifications)
+In `config/backup.php`, under the `available_actions` key, configure the actions. To ensure an action works and isn't ignored, make sure to keep `'active' => true`.
 
 ```php
 'available_actions' => [
     'local_storage' => [
         'active' => true,
         'type' => 'storage',
-        'disk' => 'local', // Armazena em storage/app/backups/db
+        'disk' => 'local', // Stores in storage/app/backups/db
         'path' => 'backups/db',
     ],
     'email_devs' => [
@@ -104,13 +106,13 @@ Em `config/backup.php`, na chave `available_actions`, configure as ações. Para
 
 ---
 
-## 🎯 Como Executar um Backup
+## 🎯 How to Run a Backup
 
-### 1. Via Rota / API (Webhook Trigger)
-Faça uma requisição GET ou POST para `/api/backup/trigger`. 
-Se passar os parâmetros em branco, a aplicação assumirá os `defaults` definidos na configuração, executando as ações e bancos globais.
+### 1. Via Route / API (Webhook Trigger)
+Make a GET or POST request to `/api/backup/trigger`.
+If you leave the parameters blank, the application will assume the `defaults` defined in the configuration, executing global actions and databases.
 
-Exemplo em JSON especificando conexões e webhooks customizados (apenas as configuradas lá no config):
+JSON example specifying custom connections and webhooks (only those configured in the config file):
 ```bash
 curl -X POST http://localhost:8000/api/backup/trigger \
   -H "Content-Type: application/json" \
@@ -121,40 +123,40 @@ curl -X POST http://localhost:8000/api/backup/trigger \
   }'
 ```
 
-### 2. Via Linha de Comando (Cronjob)
-Um utilitário muito eficiente para se acoplar nativamente com o **Crontab** do Linux ou Laravel Task Scheduling:
+### 2. Via Command Line (Cronjob)
+A highly efficient utility for native integration with Linux **Crontab** or Laravel Task Scheduling:
 
 ```bash
-# Executa usando os padrões definidos globalmente em config/backup.php
+# Executes using the defaults defined globally in config/backup.php
 php artisan backup:trigger
 
-# Executa limitando quais bancos processar e para onde enviar:
+# Executes limiting which databases to process and where to send:
 php artisan backup:trigger \
   --connections=prod_mysql \
   --on-success=local_storage,s3_storage \
   --on-fail=email_devs
 ```
 
-### 3. Fila (Queue Worker)
-Por usar o componente Symfony Process internamente, backups podem demorar até 10 minutos por tabela/banco (de acordo com o tamanho dos logs).
-Portanto, o Trigger **SÓ** envia a requisição pra fila.
-Certifique-se de que sua fila de processamento está ativa:
+### 3. Queue (Queue Worker)
+Since it uses the Symfony Process component internally, backups can take up to 10 minutes per table/database (depending on log size).
+Therefore, the Trigger **ONLY** sends the request to the queue.
+Ensure your processing queue is active:
 ```bash
 php artisan queue:work
 ```
 
 ---
 
-## 🛠️ Comandos Úteis da Aplicação
+## 🛠️ Useful Application Commands
 
-- **Verificar Compatibilidade (Novo)**
-  Uma ferramenta para verificar se sua versão do PHP possui as extensões exigidas pelo ambiente:
+- **Check Compatibility**
+  A tool to verify if your PHP version has the extensions required by the environment:
   ```bash
   php artisan check:extensions
   ```
-- **Limpando Jobs Falhos:**
+- **Clearing Failed Jobs:**
   ```bash
   php artisan queue:flush
   ```
-- **Acompanhar Logs na Interface Web:**
-  Acesse `http://localhost:8000` via navegador, realize o login (Padrão: `admin@mail.com` | `power@123`) e veja os históricos e status processados de cada Backup.
+- **Track Logs in the Web Interface:**
+  Access `http://localhost:8000` via your browser, log in (Default: `admin@mail.com` | `power@123`), and view the processed history and status of each Backup.

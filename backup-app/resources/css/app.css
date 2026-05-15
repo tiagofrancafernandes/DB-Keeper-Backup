@@ -1,10 +1,11 @@
 @import 'tailwindcss';
 
 @theme {
-    --color-primary: #dc2626;
+    --color-primary-main: #dc2626;
     --color-primary-hover: #b91c1c;
     --color-primary-light: #fecaca;
-    --color-secondary: #6b7280;
+    
+    --color-secondary-main: #6b7280;
     --color-secondary-hover: #4b5563;
     --color-secondary-light: #e5e7eb;
 
@@ -16,6 +17,9 @@
     --color-text-secondary: #6b7280;
     --color-text-tertiary: #9ca3af;
     --color-text-inverse: #ffffff;
+
+    --color-light: #e5e7eb;
+    --color-medium: #d1d5db;
 
     --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
     --font-mono: Monaco, Consolas, 'Courier New', monospace;
